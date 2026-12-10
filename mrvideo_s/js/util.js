@@ -13,6 +13,7 @@ window.VE = window.VE || {};
   /** 秒數 → "mm:ss.cc" */
   VE.fmtTime = function (s) {
     if (!isFinite(s) || s < 0) s = 0;
+    s += 1e-6;   // 避免浮點誤差讓 10.1 秒顯示成 10.09
     var m = Math.floor(s / 60);
     var sec = Math.floor(s % 60);
     var cs = Math.floor((s % 1) * 100);
