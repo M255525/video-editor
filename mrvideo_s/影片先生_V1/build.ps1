@@ -14,6 +14,7 @@ if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Force $stage | Out-Null
 Copy-Item (Join-Path $root 'index.html') $stage
 Copy-Item (Join-Path $root 'manual.html') $stage
+Copy-Item (Join-Path $root 'feedback.js') $stage
 Copy-Item (Join-Path $root 'css') (Join-Path $stage 'css') -Recurse
 Copy-Item (Join-Path $root 'js') (Join-Path $stage 'js') -Recurse
 
